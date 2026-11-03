@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#f5f3ec" />
     <meta
       name="description"
-      content="Jeyker Salinas — ingeniería de software, inteligencia artificial y soluciones digitales."
+      content="Jeyker Salinas, desarrollador de software en Madrid. 4 años de experiencia en aplicaciones web, Vue.js, TypeScript, Python e inteligencia artificial aplicada."
     />
-    <title>Jeyker Salinas — Software & AI</title>
+    <title>Jeyker Salinas — Desarrollo de software e IA</title>
     <style>
       :root {
         --bg: #f5f3ec;
@@ -413,12 +413,536 @@
           animation: none;
         }
       }
-    
-.story-intro{max-width:720px;font:clamp(17px,2vw,20px)/1.75 var(--sans);color:var(--soft);margin:-15px 0 55px}
 
-.ask-simple{max-width:790px}.ask-form{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--ink);padding:8px 0 14px}.ask-form input{flex:1;min-width:0;border:0;background:transparent;outline:0;color:var(--ink);font:clamp(20px,3vw,30px) Georgia,serif}.ask-form input::placeholder{color:#879187;opacity:1}.ask-form input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.ask-form button{border:0;background:transparent;color:var(--ink);font:30px Georgia,serif;cursor:pointer;padding:0 8px}.ask-form button:disabled{opacity:.35;cursor:wait}.ask-answers{display:flex;flex-direction:column;gap:26px;padding-top:25px}.ask-exchange{padding:0 0 23px;border-bottom:1px solid var(--line)}.ask-question{font:12px/1.5 var(--sans);color:var(--soft);margin-bottom:15px}.ask-answer{font:17px/1.8 var(--sans);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}.ask-status{font:11px/1.6 var(--sans);color:var(--soft);margin:14px 0 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-@media(max-width:700px){.story-intro{margin-top:0}}
-</style>
+      .story-intro {
+        max-width: 720px;
+        font: clamp(17px, 2vw, 20px) / 1.75 var(--sans);
+        color: var(--soft);
+        margin: -15px 0 55px;
+      }
+
+      .ask-simple {
+        max-width: 790px;
+      }
+      .ask-form {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        border-bottom: 1px solid var(--ink);
+        padding: 8px 0 14px;
+      }
+      .ask-form input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        outline: 0;
+        color: var(--ink);
+        font: clamp(20px, 3vw, 30px) Georgia, serif;
+      }
+      .ask-form input::placeholder {
+        color: #879187;
+        opacity: 1;
+      }
+      .ask-form input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 5px;
+      }
+      .ask-form button {
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font: 30px Georgia, serif;
+        cursor: pointer;
+        padding: 0 8px;
+      }
+      .ask-form button:disabled {
+        opacity: 0.35;
+        cursor: wait;
+      }
+      .ask-answers {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        padding-top: 25px;
+      }
+      .ask-exchange {
+        padding: 0 0 23px;
+        border-bottom: 1px solid var(--line);
+      }
+      .ask-question {
+        font: 12px/1.5 var(--sans);
+        color: var(--soft);
+        margin-bottom: 15px;
+      }
+      .ask-answer {
+        font: 17px/1.8 var(--sans);
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+      .ask-answer p {
+        margin: 0 0 1em;
+      }
+      .ask-answer p:last-child {
+        margin-bottom: 0;
+      }
+      .ask-answer h1,
+      .ask-answer h2,
+      .ask-answer h3 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+        margin: 1.2em 0 0.45em;
+      }
+      .ask-answer h1 {
+        font-size: 1.55em;
+      }
+      .ask-answer h2 {
+        font-size: 1.35em;
+      }
+      .ask-answer h3 {
+        font-size: 1.15em;
+      }
+      .ask-answer ul,
+      .ask-answer ol {
+        padding-left: 1.4em;
+        margin: 0.45em 0 1em;
+      }
+      .ask-answer li {
+        padding-left: 0.15em;
+        margin: 0.3em 0;
+      }
+      .ask-answer strong {
+        font-weight: 700;
+      }
+      .ask-answer a {
+        color: var(--ink);
+        text-decoration-color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      .ask-answer blockquote {
+        border-left: 2px solid var(--accent);
+        padding-left: 1em;
+        margin: 1em 0;
+        color: var(--soft);
+      }
+      .ask-answer code {
+        font: 0.88em/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+        background: #e8ebe1;
+        padding: 0.12em 0.3em;
+        border-radius: 3px;
+      }
+      .ask-answer pre {
+        background: #e8ebe1;
+        padding: 15px 18px;
+        overflow-x: auto;
+        border-radius: 4px;
+        margin: 1em 0;
+      }
+      .ask-answer pre code {
+        padding: 0;
+        background: none;
+      }
+      .ask-answer.streaming {
+        animation: answer-breathe 1.8s ease-in-out infinite;
+      }
+      @keyframes answer-breathe {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.76;
+        }
+      }
+      .ask-status {
+        font: 11px/1.6 var(--sans);
+        color: var(--soft);
+        margin: 14px 0 0;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .story-intro {
+          margin-top: 0;
+        }
+      }
+
+      .experience {
+        display: grid;
+        grid-template-columns: minmax(170px, 1fr) minmax(0, 2.5fr);
+        gap: 40px;
+        padding: 34px 0;
+        border-top: 1px solid var(--line);
+      }
+      .experience-meta {
+        font: 13px/1.7 var(--sans);
+        color: var(--soft);
+      }
+      .experience-meta p {
+        margin: 0 0 5px;
+      }
+      .experience-copy h3 {
+        font-size: clamp(25px, 3vw, 32px);
+        font-weight: 400;
+        letter-spacing: -0.03em;
+        margin: 0 0 10px;
+      }
+      .organization {
+        font: 12px/1.6 var(--sans);
+        letter-spacing: 0.06em;
+        margin: 0 0 20px;
+      }
+      .experience-copy ul {
+        padding-left: 18px;
+        margin: 0;
+        font: 15px/1.8 var(--sans);
+        color: var(--soft);
+      }
+      .experience-copy li + li {
+        margin-top: 8px;
+      }
+      .skills-list {
+        margin: 0;
+      }
+      .skill-row {
+        display: grid;
+        grid-template-columns: minmax(170px, 1fr) minmax(0, 2.5fr);
+        gap: 40px;
+        padding: 25px 0;
+        border-top: 1px solid var(--line);
+        font: 15px/1.8 var(--sans);
+      }
+      .skill-row dt {
+        font-weight: 600;
+      }
+      .skill-row dd {
+        margin: 0;
+        color: var(--soft);
+      }
+      .panel .institution {
+        color: var(--ink);
+        font-size: 14px;
+      }
+      .certifications {
+        border-top: 1px solid var(--line);
+        padding-top: 30px;
+        margin-top: 30px;
+      }
+      .certifications h3 {
+        font-size: 27px;
+        font-weight: 400;
+        margin: 0 0 24px;
+      }
+      .certifications p {
+        font: 14px/1.8 var(--sans);
+        color: var(--soft);
+      }
+      .certifications strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .contact-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .contact-links a span {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .contact-icon {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+      }
+      @media (max-width: 700px) {
+        .experience,
+        .skill-row {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .experience {
+          padding: 28px 0;
+        }
+        .contact-links {
+          gap: 24px;
+        }
+        footer {
+          flex-wrap: wrap;
+          line-height: 1.7;
+        }
+      }
+
+      /* Repeat a full viewport of cards before duplicating the loop. */
+      .tech-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin: -22px 0 40px;
+        font: 14px/1.6 var(--sans);
+        color: var(--soft);
+      }
+      .tech-toolbar p {
+        margin: 0;
+      }
+      .tech-toggle {
+        flex-shrink: 0;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: transparent;
+        color: var(--ink);
+        padding: 10px 16px;
+        font: 12px var(--sans);
+        cursor: pointer;
+      }
+      .tech-toggle:hover {
+        background: #e5e9dd;
+        border-color: var(--accent);
+      }
+      .tech-toggle:focus-visible,
+      .tech-window:focus-visible,
+      .tech-details summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .tech-lane + .tech-lane {
+        margin-top: 32px;
+      }
+      .tech-lane-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 15px;
+      }
+      .tech-lane-heading h3 {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0;
+        font: 16px var(--sans);
+      }
+      .tech-lane-heading h3 span {
+        color: var(--accent);
+        font-size: 11px;
+      }
+      .tech-lane-heading p {
+        margin: 0;
+        font: 12px/1.5 var(--sans);
+        color: var(--soft);
+      }
+      .tech-window {
+        overflow: hidden;
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 3%,
+          black 97%,
+          transparent
+        );
+      }
+      .tech-track {
+        display: flex;
+        width: max-content;
+      }
+      .tech-window {
+        cursor: grab;
+        touch-action: pan-y;
+        user-select: none;
+      }
+      .tech-window.is-dragging {
+        cursor: grabbing;
+      }
+      .tech-carousels .tech-window.is-dragging .tech-track {
+        animation-play-state: paused;
+      }
+      .tech-card img {
+        -webkit-user-drag: none;
+      }
+      .ai-tags li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ai-tags img,
+      .ai-tags svg {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        object-fit: contain;
+      }
+      .tech-carousels.is-ready .tech-track {
+        animation: tech-scroll var(--tech-duration, 52s) linear infinite;
+      }
+      .tech-carousels.is-ready .tech-lane:nth-child(2) .tech-track {
+        animation-direction: reverse;
+      }
+      .tech-group {
+        display: flex;
+        flex-shrink: 0;
+        gap: 12px;
+        padding: 5px 12px 12px 0;
+        margin: 0;
+        list-style: none;
+      }
+      .tech-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        width: 112px;
+        min-height: 102px;
+        padding: 15px;
+        border: 1px solid #d7dbd0;
+        border-radius: 12px;
+        background: linear-gradient(140deg, #ffffffb3, #e9eddf99);
+        font: 13px/1.4 var(--sans);
+        transition: border-color 0.2s, background 0.2s;
+      }
+      .tech-card:hover {
+        border-color: var(--accent);
+        background: #f9faf5;
+      }
+      .tech-card img {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+      }
+      .tech-carousels.is-paused .tech-track {
+        animation-play-state: paused;
+      }
+      .ai-toolkit {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        align-items: center;
+        gap: 40px;
+        padding: 35px;
+        margin-top: 40px;
+        border: 1px solid #cbd3c3;
+        border-radius: 14px;
+        background: radial-gradient(
+            ellipse at top right,
+            #d8e2cc 0%,
+            transparent 65%
+          ),
+          #e9ede2;
+      }
+      .ai-label {
+        font: 10px var(--sans);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--soft);
+      }
+      .ai-toolkit h3 {
+        font-size: 31px;
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+        margin: 15px 0;
+      }
+      .ai-toolkit p {
+        max-width: 290px;
+        font: 13px/1.7 var(--sans);
+        color: var(--soft);
+        margin: 0;
+      }
+      .ai-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .ai-tags li {
+        padding: 10px 14px;
+        border: 1px solid #c6d0bd;
+        border-radius: 30px;
+        background: #f5f7efb3;
+        font: 12px var(--sans);
+      }
+      .tech-details {
+        margin-top: 32px;
+        border-top: 1px solid var(--line);
+      }
+      .tech-details summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 24px 0;
+        cursor: pointer;
+        list-style: none;
+        font: 13px var(--sans);
+      }
+      .tech-details summary::-webkit-details-marker {
+        display: none;
+      }
+      .tech-details summary span {
+        font-size: 22px;
+        transition: transform 0.2s;
+      }
+      .tech-details[open] summary span {
+        transform: rotate(45deg);
+      }
+      @keyframes tech-scroll {
+        to {
+          transform: translateX(calc(-1 * var(--tech-distance)));
+        }
+      }
+      @media (max-width: 700px) {
+        .tech-toolbar {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 16px;
+          margin-top: -20px;
+        }
+        .tech-lane-heading {
+          flex-direction: column;
+          gap: 7px;
+        }
+        .tech-lane-heading p {
+          padding-left: 28px;
+        }
+        .tech-card {
+          width: 104px;
+          min-height: 96px;
+          padding: 13px;
+        }
+        .ai-toolkit {
+          grid-template-columns: 1fr;
+          gap: 25px;
+          padding: 25px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tech-carousels.is-ready .tech-track {
+          animation: none;
+        }
+        .tech-group[aria-hidden="true"],
+        .tech-card[data-tech-copy] {
+          display: none;
+        }
+        .tech-toggle {
+          display: none;
+        }
+        .tech-window {
+          overflow-x: auto;
+          mask-image: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="motif-field" aria-hidden="true">
@@ -452,105 +976,901 @@
       <header class="top">
         <a class="logo" href="#inicio" aria-label="Inicio">js.</a>
         <nav aria-label="Navegación">
-          <a href="#sobre-mi">Sobre mí</a><a href="#trabajo">Trabajo</a
-          ><a href="#preguntame">Pregúntame</a>
+          <a href="#sobre-mi">Perfil</a><a href="#trabajo">Experiencia</a
+          ><a href="#contacto">Contacto</a>
         </nav>
       </header>
       <main>
         <section class="hero" id="inicio">
           <div class="hero-content reveal">
-            <div class="kicker">
-              Software engineering · Artificial intelligence
-            </div>
-            <h1>Hola.<br />Soy <em>Jeyker.</em></h1>
+            <div class="kicker">Desarrollo de software · Madrid, España</div>
+            <h1>Jeyker <em>Salinas.</em></h1>
             <p class="lead">
-              Diseño y construyo experiencias digitales y soluciones
-              inteligentes. Tecnología con intención, claridad y propósito.
+              Desarrollador full-stack con 4 años de experiencia en aplicaciones
+              web en producción y un Máster en Inteligencia Artificial. Trabajo
+              con Vue.js, TypeScript y Python.
             </p>
-            <a class="cta" href="#sobre-mi"
-              >Descubre mi trayectoria <span aria-hidden="true">↗</span></a
+            <a class="cta" href="#trabajo"
+              >Ver experiencia profesional <span aria-hidden="true">↗</span></a
             >
           </div>
         </section>
-        <section class="section" id="sobre-mi">
-          <div class="section-label reveal">01 / Qué hago</div>
-          <h2 class="reveal">Buenas ideas.<br /><em>Bien construidas.</em></h2>
+        <section class="section" id="sobre-mi" aria-labelledby="perfil-title">
+          <div class="section-label reveal">01 / Perfil profesional</div>
+          <h2 class="reveal" id="perfil-title">
+            Desarrollo web e<br /><em>inteligencia artificial aplicada.</em>
+          </h2>
+          <p class="story-intro reveal">
+            Mi experiencia abarca el desarrollo de interfaces, la integración de
+            APIs y la modernización de plataformas en producción. Combino una
+            especialización en Vue.js con desarrollo backend en Python, Django y
+            FastAPI.
+          </p>
           <div class="columns">
             <article class="panel reveal">
               <span class="num">01</span>
-              <h3>Software & interfaces</h3>
+              <h3>Aplicaciones web en producción</h3>
               <p>
-                Desarrollo aplicaciones web, interfaces intuitivas y productos
-                digitales con una base técnica sólida.
+                Desarrollo interfaces, dashboards y funcionalidades conectadas
+                con servicios backend y flujos en tiempo real. Trabajo en la
+                estructura del código, el rendimiento y la resolución de
+                incidencias para mantener y hacer evolucionar el producto.
               </p>
             </article>
             <article class="panel reveal">
               <span class="num">02</span>
-              <h3>IA aplicada</h3>
+              <h3>Integración de IA</h3>
               <p>
-                Construyo asistentes inteligentes, sistemas RAG y
-                automatizaciones que resuelven problemas reales.
+                Desarrollo agentes, sistemas RAG y soluciones multimodales
+                mediante la integración de modelos y APIs. Utilizo IA en el
+                análisis, desarrollo, depuración y revisión de software,
+                manteniendo el criterio técnico y la responsabilidad sobre la
+                calidad del resultado.
               </p>
             </article>
           </div>
         </section>
-        <section class="section" id="trabajo">
-          <div class="section-label reveal">02 / Proyecto destacado</div>
-          <div class="project">
-            <div class="project-art reveal" aria-hidden="true">
-              <span>ai.</span>
-            </div>
-            <div class="project-copy reveal">
-              <div class="kicker">Proyecto personal</div>
-              <h3>Awesome AI Profile</h3>
-              <p>
-                Un asistente conversacional que transforma un perfil profesional
-                en una experiencia interactiva mediante IA y recuperación de
-                conocimiento.
-              </p>
-              <p>FastAPI · RAG · Nuxt · Azure</p>
-              <a
-                href="https://github.com/JeykerSalinas"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Explorar mis proyectos ↗</a
+        <section
+          class="section"
+          id="trabajo"
+          aria-labelledby="experiencia-title"
+        >
+          <div class="section-label reveal">02 / Experiencia profesional</div>
+          <h2 class="reveal" id="experiencia-title">
+            Trayectoria en<br /><em>desarrollo de producto.</em>
+          </h2>
+          <div class="experience-list">
+            <article class="experience reveal">
+              <div class="experience-meta">
+                <p>Abr 2025 – May 2026</p>
+                <p>Núremberg, Alemania</p>
+              </div>
+              <div class="experience-copy">
+                <h3>Desarrollador Frontend</h3>
+                <p class="organization">ARTTAC SOLUTIONS</p>
+                <ul>
+                  <li>
+                    Desarrollo de interfaces y nuevas funcionalidades con Vue.js
+                    y TypeScript, con foco en experiencia de usuario y
+                    mantenibilidad.
+                  </li>
+                  <li>
+                    Integración de APIs REST, flujos en tiempo real y
+                    funcionalidades impulsadas por IA.
+                  </li>
+                  <li>
+                    Optimización del rendimiento, depuración y evolución de
+                    aplicaciones web complejas en producción.
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="experience reveal">
+              <div class="experience-meta">
+                <p>Jun 2025 – Jul 2025</p>
+                <p>Madrid, España</p>
+              </div>
+              <div class="experience-copy">
+                <h3>Practicante en Ingeniería de IA</h3>
+                <p class="organization">UDIT · Departamento de Historia</p>
+                <ul>
+                  <li>
+                    Desarrollo frontend y backend de una plataforma educativa
+                    basada en RAG, con una interfaz de consulta conectada a
+                    servicios Python.
+                  </li>
+                  <li>
+                    Integración de APIs para recuperación de información y
+                    generación de respuestas.
+                  </li>
+                  <li>
+                    Implementación y validación de flujos funcionales, control
+                    de versiones con Git y despliegue mediante Docker.
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="experience reveal">
+              <div class="experience-meta">
+                <p>Nov 2022 – Ago 2024</p>
+                <p>Santiago, Chile</p>
+              </div>
+              <div class="experience-copy">
+                <h3>Ingeniero de Software</h3>
+                <p class="organization">ENERGÍA LATINA S.A.</p>
+                <ul>
+                  <li>
+                    Diseño y evolución de la arquitectura frontend de una
+                    plataforma de visualización de datos y monitoreo operativo
+                    en tiempo real con Vue.js.
+                  </li>
+                  <li>
+                    Implementación de dashboards, facturación y reportes,
+                    integrando APIs backend y servicios de datos.
+                  </li>
+                  <li>
+                    Modernización y mantenimiento de una aplicación SaaS en
+                    producción, mejorando el código y la experiencia de usuario.
+                  </li>
+                </ul>
+              </div>
+            </article>
+            <article class="experience reveal">
+              <div class="experience-meta">
+                <p>May 2022 – Nov 2022</p>
+                <p>Santiago, Chile</p>
+              </div>
+              <div class="experience-copy">
+                <h3>Desarrollador Frontend</h3>
+                <p class="organization">FUNDACIÓN EPISTEMONIKOS</p>
+                <ul>
+                  <li>
+                    Desarrollo y mantenimiento de interfaces para una plataforma
+                    de clasificación de literatura científica médica.
+                  </li>
+                  <li>
+                    Optimización de rendimiento, corrección de errores y
+                    evolución del producto mediante Git y trabajo colaborativo.
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="section"
+          id="tecnologias"
+          aria-labelledby="tecnologias-title"
+        >
+          <div class="section-label reveal">03 / Habilidades técnicas</div>
+          <h2 class="reveal" id="tecnologias-title">
+            Tecnologías y<br /><em>áreas de trabajo.</em>
+          </h2>
+          <div class="tech-toolbar">
+            <p>El ecosistema con el que desarrollo, integro y despliego.</p>
+            <button
+              class="tech-toggle"
+              type="button"
+              aria-pressed="false"
+              aria-controls="tech-carousels"
+            >
+              Pausar animación
+            </button>
+          </div>
+          <div class="tech-carousels" id="tech-carousels">
+            <div class="tech-lane">
+              <div class="tech-lane-heading">
+                <h3><span>01</span>Frontend</h3>
+                <p>Interfaces y aplicaciones web</p>
+              </div>
+              <div
+                class="tech-window"
+                tabindex="0"
+                role="region"
+                aria-label="Tecnologías de frontend"
               >
+                <div class="tech-track">
+                  <ul class="tech-group">
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/vuejs.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Vue.js</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/react.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>React</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/typescript.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>TypeScript</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/javascript.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>JavaScript</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/vuetify.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Vuetify</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/html5.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>HTML5</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/css3.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>CSS3</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/sass.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Sass</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/vitejs.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Vite</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/webpack.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Webpack</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </div>
+            <div class="tech-lane">
+              <div class="tech-lane-heading">
+                <h3><span>02</span>Backend y datos</h3>
+                <p>Servicios, integraciones y persistencia</p>
+              </div>
+              <div
+                class="tech-window"
+                tabindex="0"
+                role="region"
+                aria-label="Tecnologías de backend y datos"
+              >
+                <div class="tech-track">
+                  <ul class="tech-group">
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/python.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Python</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/django.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Django</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/fastapi.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>FastAPI</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/laravel.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Laravel</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/postgresql.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>PostgreSQL</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/mongodb.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>MongoDB</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/redis.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Redis</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="tech-lane">
+              <div class="tech-lane-heading">
+                <h3><span>03</span>Desarrollo y despliegue</h3>
+                <p>Calidad, control de versiones y nube</p>
+              </div>
+              <div
+                class="tech-window"
+                tabindex="0"
+                role="region"
+                aria-label="Tecnologías de desarrollo y despliegue"
+              >
+                <div class="tech-track">
+                  <ul class="tech-group">
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/docker.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Docker</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/git.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Git</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/github.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>GitHub</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/azure.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Azure</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/firebase.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Firebase</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/googlecloud.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>GCP</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/cypressio.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Cypress</span>
+                    </li>
+                    <li class="tech-card">
+                      <img
+                        src="./assets/technologies/jest.svg"
+                        width="36"
+                        height="36"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      /><span>Jest</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ai-toolkit">
+            <div>
+              <span class="ai-label">IA aplicada</span>
+              <h3>Modelos, agentes<br />y conocimiento.</h3>
+              <p>
+                Integración de IA en aplicaciones y en el proceso de desarrollo.
+              </p>
+            </div>
+            <ul
+              class="ai-tags"
+              aria-label="Tecnologías y técnicas de inteligencia artificial"
+            >
+              <li>
+                <img
+                  src="./assets/technologies/langchain.svg"
+                  width="18"
+                  height="18"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>LangChain</span>
+              </li>
+              <li>
+                <img
+                  src="./assets/technologies/langgraph.svg"
+                  width="18"
+                  height="18"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>LangGraph</span>
+              </li>
+              <li>
+                <img
+                  src="./assets/technologies/llamaindex.svg"
+                  width="18"
+                  height="18"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>LlamaIndex</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M4 3h10v14H4zM7 7h4M7 10h3" />
+                  <circle cx="16" cy="16" r="4" />
+                  <path d="m19 19 3 3" /></svg
+                ><span>RAG</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="5" cy="6" r="2" />
+                  <circle cx="18" cy="4" r="2" />
+                  <circle cx="12" cy="18" r="2" />
+                  <path d="m7 6 9-2M6 8l5 8m6-10-4 10" /></svg
+                ><span>Embeddings</span>
+              </li>
+              <li>
+                <img
+                  src="./assets/technologies/openai.svg"
+                  width="18"
+                  height="18"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>OpenAI</span>
+              </li>
+              <li>
+                <img
+                  src="./assets/technologies/googlegemini.svg"
+                  width="18"
+                  height="18"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>Gemini</span>
+              </li>
+              <li>
+                <img
+                  src="./assets/technologies/claude.svg"
+                  width="18"
+                  height="18"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>Claude</span>
+              </li>
+              <li>
+                <img
+                  src="./assets/technologies/ollama.svg"
+                  width="18"
+                  height="18"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>Ollama</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="m9 3 6 6M5 7l4-4 8 8-4 4-8-8Zm2 2-3 3a4 4 0 0 0 0 6l2 2a4 4 0 0 0 6 0l3-3m-2-2 4-4m-6-6 4-4"
+                  /></svg
+                ><span>MCP</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m6 9 3 3-3 3m7 0h5" /></svg
+                ><span>Codex</span>
+              </li>
+              <li>
+                <img
+                  src="./assets/technologies/claude.svg"
+                  width="18"
+                  height="18"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>Claude Code</span>
+              </li>
+            </ul>
+          </div>
+          <details class="tech-details">
+            <summary>
+              Ver todas las habilidades técnicas
+              <span aria-hidden="true">+</span>
+            </summary>
+            <dl class="skills-list">
+              <div class="skill-row reveal">
+                <dt>Frontend</dt>
+                <dd>
+                  Vue.js, React.js, TypeScript, JavaScript, Vue Router, Vuex /
+                  Pinia, Vuetify, Quasar, HTML5, CSS3, Sass / SCSS, Vite y
+                  Webpack. Diseño responsive y accesibilidad web.
+                </dd>
+              </div>
+              <div class="skill-row reveal">
+                <dt>Backend e integraciones</dt>
+                <dd>
+                  Python, Django, Django REST Framework, FastAPI, Laravel,
+                  diseño e integración de APIs REST, Axios y WebSockets.
+                  Autenticación con Keycloak y JWT.
+                </dd>
+              </div>
+              <div class="skill-row reveal">
+                <dt>Bases de datos</dt>
+                <dd>
+                  SQL, PostgreSQL, MongoDB y Redis. Bases de datos vectoriales:
+                  Qdrant, Chroma y Milvus.
+                </dd>
+              </div>
+              <div class="skill-row reveal">
+                <dt>Calidad y despliegue</dt>
+                <dd>
+                  Cypress, Jest, pruebas automatizadas, revisión de código y
+                  depuración. Git, GitHub, GitFlow, Docker / Compose, Azure
+                  DevOps CI/CD, Azure Container Apps, Azure Container Registry y
+                  Firebase. Conocimientos de GCP.
+                </dd>
+              </div>
+              <div class="skill-row reveal">
+                <dt>IA aplicada</dt>
+                <dd>
+                  LangChain, LangGraph, LlamaIndex, RAG, embeddings,
+                  orquestación de agentes, tool calling y MCP. Integración de
+                  modelos mediante APIs de OpenAI y Gemini; Claude y Ollama.
+                </dd>
+              </div>
+              <div class="skill-row reveal">
+                <dt>Desarrollo asistido por IA</dt>
+                <dd>
+                  Codex y Claude Code en terminal y editor, integraciones MCP,
+                  descomposición de tareas, preparación de contexto, revisión
+                  crítica del código y validación de resultados.
+                </dd>
+              </div>
+              <div class="skill-row reveal">
+                <dt>Idiomas</dt>
+                <dd>Español nativo · Inglés C1 con uso profesional diario.</dd>
+              </div>
+            </dl>
+          </details>
+        </section>
+        <section
+          class="section"
+          id="formacion"
+          aria-labelledby="formacion-title"
+        >
+          <div class="section-label reveal">04 / Formación</div>
+          <h2 class="reveal" id="formacion-title">
+            Educación y<br /><em>especialización.</em>
+          </h2>
+          <div class="columns">
+            <article class="panel reveal">
+              <span class="num">2024–2025 · Madrid, España</span>
+              <h3>Máster en Inteligencia Artificial</h3>
+              <p class="institution">UDIT</p>
+              <p>
+                Máster oficial con formación en machine learning, procesamiento
+                del lenguaje natural, IA generativa y arquitectura de datos.
+                Enfoque práctico en sistemas inteligentes, ética algorítmica y
+                automatización.
+              </p>
+            </article>
+            <article class="panel reveal">
+              <span class="num">2012–2017 · Mérida, Venezuela</span>
+              <h3>Ingeniería Forestal</h3>
+              <p class="institution">
+                Universidad de Los Andes · Manejo de Bosques
+              </p>
+              <p>
+                Formación en análisis de sistemas complejos, gestión de recursos
+                y planificación de proyectos, con base cuantitativa en
+                estadística y análisis de datos.
+              </p>
+            </article>
+          </div>
+          <div class="certifications reveal">
+            <h3>Certificaciones</h3>
+            <p>
+              <strong>Desarrollo de software Frontend, Vue.js</strong
+              ><br />Academia Desafío Latam · 2022 · Santiago, Chile
+            </p>
+            <p>
+              <strong
+                >Diseño web, librerías frontend, algoritmos y estructuras de
+                datos</strong
+              ><br />FreeCodeCamp · 2020 · Online
+            </p>
           </div>
         </section>
         <section class="section" id="preguntame">
-<div class="section-label reveal">03 / Una forma distinta de conocerme</div>
-<h2 class="reveal">La curiosidad empieza<br><em>con una pregunta.</em></h2>
-<p class="story-intro reveal">¿Te interesa mi experiencia, mi formación o cómo abordaría un problema? Puedes preguntarle a este pequeño asistente basado en mis proyectos y trayectoria.</p>
-<div class="ask-simple reveal">
-<form id="chat-form" class="ask-form"><label class="sr-only" for="chat-input">Pregúntame algo</label><input id="chat-input" name="message" type="text" maxlength="500" autocomplete="off" placeholder="Pregúntame algo..." required><button id="chat-send" type="submit" aria-label="Enviar pregunta">↗</button></form>
-<div id="chat-log" class="ask-answers" role="log" aria-live="polite" aria-relevant="additions text"></div>
-<p id="chat-status" class="ask-status" aria-live="polite">Una pregunta puede iniciar una buena conversación.</p>
-</div></section><section class="contact" id="contacto">
-          <div class="section-label reveal">04 / Hablemos</div>
-          <h2 class="reveal">¿Hacemos algo<br /><em>interesante?</em></h2>
+          <div class="section-label reveal">
+            05 / Asistente de perfil profesional
+          </div>
+          <h2 class="reveal">
+            Consulta mi experiencia<br /><em>y mis áreas de trabajo.</em>
+          </h2>
+          <p class="story-intro reveal">
+            Puedes consultar al asistente sobre mi experiencia, formación y
+            proyectos. Sus respuestas se generan con IA a partir de la
+            información de mi perfil. Para hablar sobre una oportunidad
+            profesional, contáctame directamente.
+          </p>
+          <div class="ask-simple reveal">
+            <form id="chat-form" class="ask-form">
+              <label class="sr-only" for="chat-input">Pregúntame algo</label
+              ><input
+                id="chat-input"
+                name="message"
+                type="text"
+                maxlength="500"
+                autocomplete="off"
+                placeholder="Pregunta sobre mi experiencia…"
+                required
+              /><button
+                id="chat-send"
+                type="submit"
+                aria-label="Enviar pregunta"
+              >
+                ↗
+              </button>
+            </form>
+            <div
+              id="chat-log"
+              class="ask-answers"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions text"
+            ></div>
+            <p id="chat-status" class="ask-status" aria-live="polite">
+              Por ejemplo: ¿Qué experiencia tiene Jeyker con Vue.js y Python?
+            </p>
+          </div>
+        </section>
+        <section class="contact" id="contacto">
+          <div class="section-label reveal">06 / Contacto</div>
+          <h2 class="reveal">Contacto<br /><em>profesional.</em></h2>
+        
           <div class="contact-links reveal">
+            <a href="mailto:jeyker.salinas13@gmail.com">
+              <svg
+                class="contact-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <span>jeyker.salinas13@gmail.com</span>
+            </a>
+            <a href="tel:+34624179342">
+              <svg
+                class="contact-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.3 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"
+                />
+              </svg>
+              <span>+34 624 179 342</span>
+            </a>
             <a
               href="https://www.linkedin.com/in/jeyker-salinas-608486158/"
               target="_blank"
               rel="noopener noreferrer"
-              >LinkedIn ↗</a
-            ><a
+            >
+              <svg
+                class="contact-icon"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.51v5.26Z"
+                />
+              </svg>
+              <span>LinkedIn ↗</span>
+            </a>
+            <a
               href="https://wa.me/34624179342"
               target="_blank"
               rel="noopener noreferrer"
-              >WhatsApp ↗</a
-            ><a
+            >
+              <svg
+                class="contact-icon"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .12 5.35.12 11.93c0 2.1.55 4.15 1.6 5.96L.02 24l6.25-1.64a11.9 11.9 0 0 0 5.79 1.48h.01C18.65 23.84 24 18.49 24 11.91c0-3.19-1.24-6.18-3.48-8.43ZM12.07 21.83a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.92-9.92a9.86 9.86 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.89-9.96 9.89Zm5.44-7.42c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.3 1.27.48 1.7.61.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"
+                />
+              </svg>
+              <span>WhatsApp ↗</span>
+            </a>
+            <a
               href="https://github.com/JeykerSalinas"
               target="_blank"
               rel="noopener noreferrer"
-              >GitHub ↗</a
             >
+              <svg
+                class="contact-icon"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.23 1.84 1.23 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.32c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"
+                />
+              </svg>
+              <span>GitHub ↗</span>
+            </a>
           </div>
         </section>
       </main>
       <footer>
-        <span>Jeyker Salinas © 2026</span><span>Diseñado para conectar</span>
+        <span>Jeyker Manuel Salinas Uzcátegui © 2026</span
+        ><span>Desarrollo de software · Madrid</span>
       </footer>
     </div>
     <script>
@@ -572,109 +1892,384 @@
         items.forEach((el) => observer.observe(el));
       }
     </script>
-  </body>
-</html><script>
-(() => {
-    const API_URL = ["localhost", "127.0.0.1"].includes(
-  window.location.hostname
-)
-  ? "http://localhost:8000"
-  : "https://awesome-ai-profile-api-v2.orangepond-66261a43.spaincentral.azurecontainerapps.io";
+    <script>
+      (() => {
+        const API_URL = ["localhost", "127.0.0.1"].includes(
+          window.location.hostname
+        )
+          ? "http://localhost:8000"
+          : "https://awesome-ai-profile-api-v2.orangepond-66261a43.spaincentral.azurecontainerapps.io";
 
-
-  const form = document.getElementById('chat-form');
-  const input = document.getElementById('chat-input');
-  const send = document.getElementById('chat-send');
-  const log = document.getElementById('chat-log');
-  const status = document.getElementById('chat-status');
-  const history = [];
-  let busy = false;
-  const MAX_TURNS = 8;
-  function addExchange(question) {
-    const exchange = document.createElement('div');
-    exchange.className = 'ask-exchange';
-    const prompt = document.createElement('div');
-    prompt.className = 'ask-question';
-    prompt.textContent = question;
-    const answer = document.createElement('div');
-    answer.className = 'ask-answer';
-    answer.textContent = '···';
-    exchange.append(prompt, answer);
-    log.appendChild(exchange);
-    return answer;
-  }
-  async function ask(question) {
-    if (busy || !question || history.filter(m => m.role === 'user').length >= MAX_TURNS) return;
-    busy = true;
-    input.value = '';
-    input.disabled = true;
-    send.disabled = true;
-    status.textContent = 'Escribiendo…';
-    const answer = addExchange(question);
-    const messages = [...history, {role:'user',content:question}].map((m,i) => ({
-      id:'msg-'+i, role:m.role, parts:[{type:'text',text:m.content}]
-    }));
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
-    let received = '';
-    let finished = false;
-    try {
-      const response = await fetch(API_URL + '/chat/stream', {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'text/event-stream'},
-        body:JSON.stringify({profile_id:'jeyker',locale:'es',messages}),
-        signal:controller.signal
-      });
-      if (!response.ok || !response.body) throw new Error('Stream unavailable: '+response.status);
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = '';
-      async function processEvent(block) {
-        const payload = block.split('\n').filter(line => line.startsWith('data:')).map(line => line.slice(5).trimStart()).join('\n');
-        if (!payload) return;
-        if (payload === '[DONE]') {finished = true;return;}
-        let event;
-        try {event = JSON.parse(payload)} catch {return}
-        if (event.type === 'text-delta' && typeof event.delta === 'string') {
-          received += event.delta;
-          answer.textContent = received;
-        } else if (event.type === 'error') {
-          throw new Error(event.errorText || 'Stream error');
+        const form = document.getElementById("chat-form");
+        const input = document.getElementById("chat-input");
+        const send = document.getElementById("chat-send");
+        const log = document.getElementById("chat-log");
+        const status = document.getElementById("chat-status");
+        const history = [];
+        let busy = false;
+        const MAX_TURNS = 8;
+        // Escape model output before applying a small, dependency-free Markdown renderer.
+        function escapeHtml(value) {
+          return value
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
         }
-      }
-      while (true) {
-        const {value,done} = await reader.read();
-        buffer += decoder.decode(value || new Uint8Array(),{stream:!done});
-        buffer = buffer.replace(/\r\n/g,'\n');
-        let index;
-        while ((index=buffer.indexOf('\n\n')) !== -1) {
-          const block=buffer.slice(0,index);
-          buffer=buffer.slice(index+2);
-          await processEvent(block);
+        function inlineMarkdown(value) {
+          return value
+            .replace(/`([^`]+)`/g, "<code>$1</code>")
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
+            .replace(
+              /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+              '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+            );
         }
-        if (done || finished) break;
-      }
-      if (!received.trim()) throw new Error('Empty streamed response');
-      history.push({role:'user',content:question},{role:'assistant',content:received});
-      status.textContent = 'Puedes hacer otra pregunta.';
-    } catch(error) {
-      answer.textContent = received || 'No he podido responder ahora mismo. Puedes contactarme directamente por LinkedIn o WhatsApp.';
-      status.textContent = 'El asistente no está disponible en este momento.';
-      console.warn('Chat stream failed:',error);
-    } finally {
-      clearTimeout(timeout);
-      busy = false;
-      if (history.filter(m => m.role === 'user').length < MAX_TURNS) {
-        input.disabled = false;
-        send.disabled = false;
-      } else {
-        input.placeholder = 'Fin de esta conversación';
-        status.textContent = 'Gracias por conversar. Puedes contactarme directamente más abajo.';
-      }
-    }
-  }
-  form.addEventListener('submit',event=>{event.preventDefault();ask(input.value.trim())});
-})();
-</script>
+        function renderMarkdown(value) {
+          const lines = escapeHtml(value).replace(/\r\n/g, "\n").split("\n");
+          const output = [];
+          let paragraph = [],
+            list = null,
+            code = [];
+          let inCode = false;
+          const flushParagraph = () => {
+            if (paragraph.length)
+              output.push(
+                "<p>" + inlineMarkdown(paragraph.join("<br>")) + "</p>"
+              );
+            paragraph = [];
+          };
+          const closeList = () => {
+            if (list) output.push("</" + list + ">");
+            list = null;
+          };
+          for (const line of lines) {
+            if (/^\s*```/.test(line)) {
+              flushParagraph();
+              closeList();
+              if (inCode) {
+                output.push("<pre><code>" + code.join("\n") + "</code></pre>");
+                code = [];
+              }
+              inCode = !inCode;
+              continue;
+            }
+            if (inCode) {
+              code.push(line);
+              continue;
+            }
+            const heading = line.match(/^(#{1,3})\s+(.+)$/);
+            const bullet = line.match(/^\s*[-*+]\s+(.+)$/);
+            const numbered = line.match(/^\s*\d+\.\s+(.+)$/);
+            const quote = line.match(/^>\s?(.*)$/);
+            if (!line.trim()) {
+              flushParagraph();
+              closeList();
+              continue;
+            }
+            if (heading) {
+              flushParagraph();
+              closeList();
+              const level = heading[1].length;
+              output.push(
+                "<h" +
+                  level +
+                  ">" +
+                  inlineMarkdown(heading[2]) +
+                  "</h" +
+                  level +
+                  ">"
+              );
+            } else if (bullet || numbered) {
+              flushParagraph();
+              const type = bullet ? "ul" : "ol";
+              if (list !== type) {
+                closeList();
+                output.push("<" + type + ">");
+                list = type;
+              }
+              output.push(
+                "<li>" + inlineMarkdown((bullet || numbered)[1]) + "</li>"
+              );
+            } else if (quote) {
+              flushParagraph();
+              closeList();
+              output.push(
+                "<blockquote>" + inlineMarkdown(quote[1]) + "</blockquote>"
+              );
+            } else {
+              closeList();
+              paragraph.push(line);
+            }
+          }
+          flushParagraph();
+          closeList();
+          if (inCode)
+            output.push("<pre><code>" + code.join("\n") + "</code></pre>");
+          return output.join("");
+        }
+        function addExchange(question) {
+          const exchange = document.createElement("div");
+          exchange.className = "ask-exchange";
+          const prompt = document.createElement("div");
+          prompt.className = "ask-question";
+          prompt.textContent = question;
+          const answer = document.createElement("div");
+          answer.className = "ask-answer";
+          answer.textContent = "···";
+          answer.classList.add("streaming");
+          exchange.append(prompt, answer);
+          log.appendChild(exchange);
+          return answer;
+        }
+        async function ask(question) {
+          if (
+            busy ||
+            !question ||
+            history.filter((m) => m.role === "user").length >= MAX_TURNS
+          )
+            return;
+          busy = true;
+          input.value = "";
+          input.disabled = true;
+          send.disabled = true;
+          status.textContent = "Escribiendo…";
+          const answer = addExchange(question);
+          const messages = [
+            ...history,
+            { role: "user", content: question },
+          ].map((m, i) => ({
+            id: "msg-" + i,
+            role: m.role,
+            parts: [{ type: "text", text: m.content }],
+          }));
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 60000);
+          let received = "";
+          let finished = false;
+          try {
+            const response = await fetch(API_URL + "/chat/stream", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "text/event-stream",
+              },
+              body: JSON.stringify({
+                profile_id: "jeyker",
+                locale: "es",
+                messages,
+              }),
+              signal: controller.signal,
+            });
+            if (!response.ok || !response.body)
+              throw new Error("Stream unavailable: " + response.status);
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = "";
+            async function processEvent(block) {
+              const payload = block
+                .split("\n")
+                .filter((line) => line.startsWith("data:"))
+                .map((line) => line.slice(5).trimStart())
+                .join("\n");
+              if (!payload) return;
+              if (payload === "[DONE]") {
+                finished = true;
+                return;
+              }
+              let event;
+              try {
+                event = JSON.parse(payload);
+              } catch {
+                return;
+              }
+              if (
+                event.type === "text-delta" &&
+                typeof event.delta === "string"
+              ) {
+                received += event.delta;
+                answer.innerHTML = renderMarkdown(received);
+              } else if (event.type === "error") {
+                throw new Error(event.errorText || "Stream error");
+              }
+            }
+            while (true) {
+              const { value, done } = await reader.read();
+              buffer += decoder.decode(value || new Uint8Array(), {
+                stream: !done,
+              });
+              buffer = buffer.replace(/\r\n/g, "\n");
+              let index;
+              while ((index = buffer.indexOf("\n\n")) !== -1) {
+                const block = buffer.slice(0, index);
+                buffer = buffer.slice(index + 2);
+                await processEvent(block);
+              }
+              if (done || finished) break;
+            }
+            if (!received.trim()) throw new Error("Empty streamed response");
+            history.push(
+              { role: "user", content: question },
+              { role: "assistant", content: received }
+            );
+            status.textContent = "Puedes hacer otra pregunta.";
+          } catch (error) {
+            if (received) answer.innerHTML = renderMarkdown(received);
+            else
+              answer.textContent =
+                "No he podido responder ahora mismo. Puedes contactarme directamente por LinkedIn o WhatsApp.";
+            status.textContent =
+              "El asistente no está disponible en este momento.";
+            console.warn("Chat stream failed:", error);
+          } finally {
+            clearTimeout(timeout);
+            answer.classList.remove("streaming");
+            busy = false;
+            if (history.filter((m) => m.role === "user").length < MAX_TURNS) {
+              input.disabled = false;
+              send.disabled = false;
+            } else {
+              input.placeholder = "Fin de esta conversación";
+              status.textContent =
+                "Gracias por conversar. Puedes contactarme directamente más abajo.";
+            }
+          }
+        }
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          ask(input.value.trim());
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const carousels = document.getElementById("tech-carousels");
+        const toggle = document.querySelector(".tech-toggle");
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        );
+        const lanes = [...carousels.querySelectorAll(".tech-window")].map(
+          (viewport) => {
+            const track = viewport.querySelector(".tech-track");
+            const group = track.querySelector(".tech-group");
+            return {
+              viewport,
+              track,
+              group,
+              cards: [...group.children].map((card) => card.cloneNode(true)),
+            };
+          }
+        );
+        function fillLanes() {
+          lanes.forEach(({ viewport, track, group, cards }) => {
+            track
+              .querySelectorAll('.tech-group[aria-hidden="true"]')
+              .forEach((copy) => copy.remove());
+            group.replaceChildren(...cards.map((card) => card.cloneNode(true)));
+            // A group must cover the viewport even on wide displays, or a gap
+            // becomes visible before the next iteration reaches the starting point.
+            while (
+              !reducedMotion.matches &&
+              group.getBoundingClientRect().width < viewport.clientWidth + 124
+            ) {
+              cards.forEach((card) => {
+                const copy = card.cloneNode(true);
+                copy.setAttribute("aria-hidden", "true");
+                copy.setAttribute("data-tech-copy", "");
+                group.append(copy);
+              });
+            }
+            const distance = group.getBoundingClientRect().width;
+            const copy = group.cloneNode(true);
+            copy.setAttribute("aria-hidden", "true");
+            copy.setAttribute("inert", "");
+            group.after(copy);
+            track.style.setProperty("--tech-distance", distance + "px");
+            track.style.setProperty("--tech-duration", distance / 24 + "s");
+            // Animated rows never retain a manual scroll offset.
+            viewport.scrollLeft = 0;
+          });
+          carousels.classList.add("is-ready");
+        }
+        fillLanes();
+        reducedMotion.addEventListener("change", fillLanes);
+        let resizeFrame;
+        let previousWidth = carousels.clientWidth;
+        function resizeLanes() {
+          const width = carousels.clientWidth;
+          if (width === previousWidth) return;
+          previousWidth = width;
+          cancelAnimationFrame(resizeFrame);
+          resizeFrame = requestAnimationFrame(fillLanes);
+        }
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(resizeLanes).observe(carousels);
+        } else {
+          window.addEventListener("resize", resizeLanes);
+        }
+        lanes.forEach(({ viewport, track, group }) => {
+          let drag = null;
+          viewport.addEventListener("dragstart", (event) =>
+            event.preventDefault()
+          );
+          viewport.addEventListener("pointerdown", (event) => {
+            if (!event.isPrimary || event.button !== 0 || drag) return;
+            const animation = track.getAnimations()[0];
+            const duration = animation
+              ? Number(animation.effect.getTiming().duration)
+              : 0;
+            drag = {
+              pointerId: event.pointerId,
+              x: event.clientX,
+              scroll: viewport.scrollLeft,
+              animation,
+              time: Number(animation?.currentTime || 0),
+              duration,
+              distance: group.getBoundingClientRect().width,
+              direction:
+                getComputedStyle(track).animationDirection === "reverse"
+                  ? -1
+                  : 1,
+            };
+            viewport.classList.add("is-dragging");
+            viewport.setPointerCapture(event.pointerId);
+          });
+          viewport.addEventListener("pointermove", (event) => {
+            if (!drag || event.pointerId !== drag.pointerId) return;
+            const delta = event.clientX - drag.x;
+            if (drag.animation && drag.distance && drag.duration) {
+              const time =
+                drag.time -
+                (delta * drag.direction * drag.duration) / drag.distance;
+              // Wrap time through one iteration so dragging either direction
+              // stays inside the duplicated strip, including reversed rows.
+              drag.animation.currentTime =
+                ((time % drag.duration) + drag.duration) % drag.duration;
+            } else {
+              viewport.scrollLeft = drag.scroll - delta;
+            }
+          });
+          function stopDragging(event) {
+            if (!drag || event.pointerId !== drag.pointerId) return;
+            drag = null;
+            viewport.classList.remove("is-dragging");
+            if (viewport.hasPointerCapture(event.pointerId))
+              viewport.releasePointerCapture(event.pointerId);
+          }
+          viewport.addEventListener("pointerup", stopDragging);
+          viewport.addEventListener("pointercancel", stopDragging);
+          viewport.addEventListener("lostpointercapture", stopDragging);
+        });
+        toggle.addEventListener("click", () => {
+          const paused = carousels.classList.toggle("is-paused");
+          toggle.setAttribute("aria-pressed", String(paused));
+          toggle.textContent = paused
+            ? "Reanudar animación"
+            : "Pausar animación";
+        });
+      })();
+    </script>
   </body>
 </html>
