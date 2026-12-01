@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f5f3ec" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <meta
       name="description"
       content="Jeyker Salinas, desarrollador de software en Madrid. 4 años de experiencia en aplicaciones web, Vue.js, TypeScript, Python e inteligencia artificial aplicada."
@@ -68,6 +69,24 @@
       }
       .top nav a {
         text-decoration: none;
+      }
+      .language-select {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: transparent;
+        color: var(--ink);
+        padding: 7px 10px;
+        font: 11px var(--sans);
+        cursor: pointer;
+      }
+      .language-select:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
       }
       .hero {
         min-height: min(790px, 90svh);
@@ -267,8 +286,14 @@
         .top {
           height: 75px;
         }
+        .top-actions {
+          gap: 10px;
+        }
+        .language-select {
+          padding: 6px 4px;
+        }
         .top nav {
-          gap: 16px;
+          gap: 12px;
           font-size: 10px;
         }
         .hero {
@@ -975,10 +1000,18 @@
     <div class="shell">
       <header class="top">
         <a class="logo" href="#inicio" aria-label="Inicio">js.</a>
+        <div class="top-actions">
         <nav aria-label="Navegación">
           <a href="#sobre-mi">Perfil</a><a href="#trabajo">Experiencia</a
           ><a href="#contacto">Contacto</a>
         </nav>
+        <label class="sr-only" for="language-select">Idioma / Language / Sprache</label>
+        <select id="language-select" class="language-select" aria-label="Idioma / Language / Sprache">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+        </select>
+        </div>
       </header>
       <main>
         <section class="hero" id="inicio">
@@ -1873,6 +1906,8 @@
         ><span>Desarrollo de software · Madrid</span>
       </footer>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/i18next@25.7.4/dist/umd/i18next.min.js"></script>
+    <script src="./localization.js"></script>
     <script>
       const items = document.querySelectorAll(".reveal");
       if (!("IntersectionObserver" in window)) {
@@ -2035,7 +2070,7 @@
           input.value = "";
           input.disabled = true;
           send.disabled = true;
-          status.textContent = "Escribiendo…";
+          status.textContent = window.siteMessages.writing;
           const answer = addExchange(question);
           const messages = [
             ...history,
@@ -2058,7 +2093,7 @@
               },
               body: JSON.stringify({
                 profile_id: "jeyker",
-                locale: "es",
+                locale: window.siteLocale,
                 messages,
               }),
               signal: controller.signal,
@@ -2114,14 +2149,14 @@
               { role: "user", content: question },
               { role: "assistant", content: received }
             );
-            status.textContent = "Puedes hacer otra pregunta.";
+            status.textContent = window.siteMessages.ready;
           } catch (error) {
             if (received) answer.innerHTML = renderMarkdown(received);
             else
               answer.textContent =
-                "No he podido responder ahora mismo. Puedes contactarme directamente por LinkedIn o WhatsApp.";
+                window.siteMessages.errorAnswer;
             status.textContent =
-              "El asistente no está disponible en este momento.";
+              window.siteMessages.unavailable;
             console.warn("Chat stream failed:", error);
           } finally {
             clearTimeout(timeout);
@@ -2131,9 +2166,9 @@
               input.disabled = false;
               send.disabled = false;
             } else {
-              input.placeholder = "Fin de esta conversación";
+              input.placeholder = window.siteMessages.end;
               status.textContent =
-                "Gracias por conversar. Puedes contactarme directamente más abajo.";
+                window.siteMessages.thanks;
             }
           }
         }
@@ -2266,8 +2301,8 @@
           const paused = carousels.classList.toggle("is-paused");
           toggle.setAttribute("aria-pressed", String(paused));
           toggle.textContent = paused
-            ? "Reanudar animación"
-            : "Pausar animación";
+            ? window.siteMessages.resume
+            : window.siteMessages.pause;
         });
       })();
     </script>
